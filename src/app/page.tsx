@@ -1,102 +1,141 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
 
-export default function Home() {
+export default function Page() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [people, setPeople] = useState("");
+  const [when, setWhen] = useState("");
+  const [note, setNote] = useState("");
+  const [msg, setMsg] = useState("");
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg("Your reservation has been submitted — we’ll contact you soon.");
+    const subject = encodeURIComponent("New Reservation: " + name);
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nGuests: ${people}\nDate & Time: ${when}\nNote: ${note}`
+    );
+    window.location.href = `mailto:owner@example.com?subject=${subject}&body=${body}`;
+  }
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-white text-gray-900">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20 px-6 text-center">
+        <div className="max-w-3xl mx-auto">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-yellow-500 text-blue-900 rounded-full text-2xl font-bold shadow-lg">
+            M.F
+          </div>
+          <h1 className="text-5xl font-extrabold mt-6">M.F Royal Dining</h1>
+          <p className="mt-4 text-lg text-yellow-300 italic">
+            Where Taste Meets Elegance
+          </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <a
+              href="#reserve"
+              className="bg-yellow-500 text-blue-900 font-semibold px-6 py-3 rounded-lg shadow hover:bg-yellow-400 transition"
+            >
+              Reserve Now
+            </a>
+            <a
+              href="#menu"
+              className="border border-yellow-500 text-yellow-500 font-semibold px-6 py-3 rounded-lg hover:bg-yellow-500 hover:text-blue-900 transition"
+            >
+              View Menu
+            </a>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Menu Section */}
+      <section id="menu" className="py-16 px-6 max-w-5xl mx-auto">
+        <h2 className="text-3xl font-bold text-center text-blue-900 mb-12">
+          Our Royal Menu
+        </h2>
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-blue-800 text-white rounded-xl shadow-lg p-6 border-2 border-yellow-500">
+            <h3 className="text-xl font-bold">Royal Biryani</h3>
+            <p className="text-sm text-gray-200">Fragrant rice with rich spices</p>
+            <p className="text-yellow-400 font-bold mt-2">PKR 1200</p>
+          </div>
+          <div className="bg-blue-800 text-white rounded-xl shadow-lg p-6 border-2 border-yellow-500">
+            <h3 className="text-xl font-bold">Classic Qorma</h3>
+            <p className="text-sm text-gray-200">Creamy gravy with tender meat</p>
+            <p className="text-yellow-400 font-bold mt-2">PKR 850</p>
+          </div>
+          <div className="bg-blue-800 text-white rounded-xl shadow-lg p-6 border-2 border-yellow-500">
+            <h3 className="text-xl font-bold">Coconut Delight</h3>
+            <p className="text-sm text-gray-200">Sweet & refreshing</p>
+            <p className="text-yellow-400 font-bold mt-2">PKR 250</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Reservation Form */}
+      <section id="reserve" className="bg-gray-50 py-16 px-6">
+        <div className="max-w-3xl mx-auto bg-white rounded-xl shadow-xl border border-blue-200 p-8">
+          <h2 className="text-3xl font-bold text-blue-900 mb-6 text-center">
+            Make a Reservation
+          </h2>
+          <form onSubmit={submit} className="space-y-4">
+            <input
+              type="text"
+              placeholder="Your Name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              className="w-full p-3 border border-blue-300 rounded-lg focus:ring-2 focus:ring-yellow-500"
+            />
+            <input
+              type="tel"
+              placeholder="Phone Number"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              required
+              className="w-full p-3 border border-blue-300 rounded-lg focus:ring-2 focus:ring-yellow-500"
+            />
+            <select
+              value={people}
+              onChange={(e) => setPeople(e.target.value)}
+              required
+              className="w-full p-3 border border-blue-300 rounded-lg focus:ring-2 focus:ring-yellow-500"
+            >
+              <option value="">Number of Guests</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5+</option>
+            </select>
+            <input
+              type="datetime-local"
+              value={when}
+              onChange={(e) => setWhen(e.target.value)}
+              required
+              className="w-full p-3 border border-blue-300 rounded-lg focus:ring-2 focus:ring-yellow-500"
+            />
+            <textarea
+              placeholder="Special Request (Optional)"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              className="w-full p-3 border border-blue-300 rounded-lg focus:ring-2 focus:ring-yellow-500"
+              rows={3}
+            />
+            <button
+              type="submit"
+              className="w-full bg-yellow-500 text-blue-900 font-bold py-3 rounded-lg shadow hover:bg-yellow-400 transition"
+            >
+              Confirm Reservation
+            </button>
+            {msg && <p className="text-green-600 text-sm text-center">{msg}</p>}
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-blue-900 text-white py-6 text-center">
+        <p>© {new Date().getFullYear()} M.F Royal Dining • All Rights Reserved</p>
       </footer>
     </div>
   );
